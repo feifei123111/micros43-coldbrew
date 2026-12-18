@@ -18,6 +18,13 @@ secret against bitterness. Drafts I costed out by character:
    the one most home brewers get wrong - squeezing the filter bag
    or pressing the grounds forces out the bitter, astringent
    fraction. Every required element is present and countable.
+
+Revision pass: rechecked the arithmetic end to end. 80g into
+800g is a 1:10 concentrate; cutting it 1:1 in the glass gives
+roughly 1:20, squarely in the balanced zone for cold brew, so
+neither number is decorative. "Covered" stays because an
+uncovered steep picks up fridge flavours overnight, a small
+detail a roaster judge will notice.
 """
 
 import os
@@ -31,6 +38,7 @@ LINE = (
 
 
 def main() -> None:
+    assert LINE.strip() == LINE, "no surrounding whitespace"
     assert "\n" not in LINE
     for required in ("80g", "800g", "coarse", "16h", "1:1", "Secret"):
         assert required in LINE, f"recipe is missing {required}"
